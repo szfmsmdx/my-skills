@@ -8,6 +8,7 @@
 | --- | --- |
 | [concise-tech-docs-zh](concise-tech-docs-zh/SKILL.md) | 撰写和精简中文技术文档，保留正确性与论证，减少过度解释，使用图表和简洁列表。 |
 | [humanizer-zh](humanizer-zh/SKILL.md) | 润色中文文章、评论和文档，减少空话与模板化表达，保留事实、确定程度和作者声音。 |
+| [shuorenhua](shuorenhua/SKILL.md) | 改写或审阅中英文，去掉套话，保留原意、术语和作者语气。来自 [MrGeDiao/shuorenhua](https://github.com/MrGeDiao/shuorenhua)，采用 [MIT 许可证](shuorenhua/LICENSE)。 |
 
 ## 使用与扩充
 
