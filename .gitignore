@@ -18,3 +18,6 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Local upstream checkout: no explicit redistribution license found
+/presentation/sci-slides/
