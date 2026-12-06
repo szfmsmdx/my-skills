@@ -21,3 +21,4 @@ __pycache__/
 
 # Local upstream checkout: no explicit redistribution license found
 /presentation/sci-slides/
+/writing/academic-rebuttal/
