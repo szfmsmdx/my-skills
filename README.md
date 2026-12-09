@@ -12,5 +12,5 @@
 | 润色与审稿 | [responding-to-reviewers](writing/responding-to-reviewers/SKILL.md) | 起草会议 rebuttal 或期刊逐条回复，把回应与稿件修改对应起来。 | [akontadakis/paper-skills `d6e6238`](https://github.com/akontadakis/paper-skills/tree/d6e6238e256353b92d290af70135fe74c1412138/responding-to-reviewers) |
 | 润色与审稿 | [shuorenhua](writing/shuorenhua/SKILL.md) | 润色或审阅中英文文稿，保留原意、术语和责任主体；支持只标问题。 | [MrGeDiao/shuorenhua v2.8.0](https://github.com/MrGeDiao/shuorenhua/tree/v2.8.0) |
 | 界面设计 | [stylekit](ui-design/stylekit/SKILL.md) | 为网页和移动端 UI 选定视觉风格，查找设计令牌、组件配方和素材，并检查实现是否符合规格。 | [AnxForever/stylekit-skill v0.7.0](https://github.com/AnxForever/stylekit-skill/releases/tag/v0.7.0) |
-| 源码与变更解读 | [archify](code-reading/archify/SKILL.md) | 基于源码分析仓库结构和耦合，生成可交互的架构图、时序图或数据流图。 | [tt-a1i/archify v3.3.3](https://github.com/tt-a1i/archify/releases/tag/v3.3.3) |
-| 源码与变更解读 | [archify-pr](code-reading/archify-pr/SKILL.md) | 用图解释分支、PR 或 MR 改了什么、影响哪里。 | [tt-a1i/archify v3.3.3](https://github.com/tt-a1i/archify/releases/tag/v3.3.3) |
+| 源码与变更解读 | [archify](code-reading/archify/SKILL.md) | 基于源码分析仓库结构和耦合，生成可交互的架构图、时序图或数据流图。 | [tt-a1i/archify v3.3.5](https://github.com/tt-a1i/archify/releases/tag/v3.3.5) |
+| 源码与变更解读 | [archify-pr](code-reading/archify-pr/SKILL.md) | 用图解释分支、PR 或 MR 改了什么、影响哪里。 | [tt-a1i/archify v3.3.5](https://github.com/tt-a1i/archify/releases/tag/v3.3.5) |
