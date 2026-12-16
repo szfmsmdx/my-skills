@@ -2,11 +2,12 @@
 import argparse,copy,html,json,os,re,shutil
 from pathlib import Path
 import xml.etree.ElementTree as E
-from project_state import Q,read,save,sha,refresh,validate_svg
+from project_state import Q,read,save,sha,refresh,validate_svg,digest
 from plan_project import validate as validate_plan, write_documents
 from visual_system import page_style, validate_profile
 from content_gate import poster_reference_ids, reference_ids, require as require_content_review
 from font_trials import check_svg as check_trial_fonts, validate_trials
+from font_screening import PROTOCOL as FONT_SCREENING_PROTOCOL
 from grounded_images import review_rows as photo_review_rows
 from production_policy import POSTER_REVIEW_PROTOCOL, poster_review_applies
 from reference_fidelity import enabled as fidelity_enabled
@@ -42,6 +43,7 @@ def initialize(spec_path,out):
     expansion = None
     strict_reference = False
     trials = None
+    font_evidence = {}
     if plan_path:
         plan=validate_plan(read(plan_path), photo_policy=True)
         strict_reference = fidelity_enabled(plan)
@@ -56,9 +58,9 @@ def initialize(spec_path,out):
             archive_required = plan.get('content_intake', {}).get('review_protocol') == 'independent-v1'
         if (posters or strict_reference) and len(slides) > 1:
             expansion = require_expansion(plan_path.parent / REVIEW_HISTORY, plan, base=plan_path.parent)
-        trials=validate_trials(plan, plan_path.parent, required=(
-            standard_review and plan['brief']['input_mode'] != 'existing_deck'
-        ))
+        open_design = plan['brief']['input_mode'] != 'existing_deck'
+        trials=validate_trials(plan, plan_path.parent, required=standard_review and open_design,
+                               acquired=open_design, screening='blind' if open_design else None, screening_evidence=font_evidence)
         if profile.get('style_targets') and plan['brief'].get('design_depth')!='page-design':
             raise ValueError('Reference-led authoring needs a page-design outline before SVGs (see brief-and-outline.md)')
         if [s['id'] for s in plan['slides']]!=[s.get('id',f'slide-{i:02}') for i,s in enumerate(slides,1)]:
@@ -143,6 +145,12 @@ const pageCount='''+str(len(pages))+''';let current=1;function show(n){current=M
     build = {'schema':3,'title':title,'canvas':canvas,'pages':pages,'scope_sha256':sha(out/'delivery-scope.json'),'planning_required':bool(plan_path),'content_review_required':content_review_required,'font_trials_required':trials is not None,'planning_exemption':spec.get('planning_waiver')}
     if plan_path:
         build['photo_grounding_required'] = True
+        if open_design:
+            build['font_screening_protocol'] = FONT_SCREENING_PROTOCOL
+        if font_evidence:
+            build['font_screening_inputs'] = {role: proof['blind'] for role, proof in font_evidence.items()}
+        if open_design and trials:
+            build['verified_font_trials_sha256'] = digest(trials)
         try:
             build['photo_plan_base'] = os.path.relpath(plan_path.parent, out.resolve())
         except ValueError:  # The plan can be on a different Windows volume.

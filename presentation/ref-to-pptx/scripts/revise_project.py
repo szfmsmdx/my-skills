@@ -289,8 +289,8 @@ def plan_files(root, manifest, requested, patch_dir, actual_images, replacements
         if any(new_trials.get(role) != trial for role, trial in old_trials.items()):
             raise ValueError('Preserve existing font trials and add a new ID for revised font choices')
         if set(new_trials) - set(old_trials):
-            validate_trials({'font_trials': {role: new_trials[role] for role in new_trials.keys() - old_trials.keys()}},
-                            candidate_path.parent)
+            validate_trials(candidate, photo_base, acquired=candidate['brief']['input_mode'] != 'existing_deck',
+                            screening='blind', only=new_trials.keys() - old_trials.keys())
         if [slide['id'] for slide in candidate['slides']] != [slide['id'] for slide in original['slides']]:
             raise ValueError('Local revision cannot change the planned page roster')
         old_sources = index(original.get('sources', []), 'sources')

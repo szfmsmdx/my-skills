@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file:; style-src 'self' 'unsafe-inline' file:; script-src 'self' file:; object-src 'none'; connect-src 'none'; base-uri 'none'">
+<title>字体样本册 · Ref-to-PPTX</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f8f7f1;--ink:#1b2d29;--green:#124c40;--muted:#56655f;--orange:#a73e1e;--rule:#c4ccc3;--mono:"Cascadia Mono",Consolas,monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.6 "PingFang SC","Microsoft Yahei",sans-serif}
+main{max-width:1520px;margin:0 auto;padding:26px clamp(18px,4vw,72px) 50px}
+h1,h2,p{margin:0}button,input,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button,a{touch-action:manipulation}
+button{background:none;border:0;padding:0}a{color:var(--green);text-underline-offset:4px}
+button:hover,a:hover{color:var(--orange)}:focus-visible{outline:3px solid #ba704d;outline-offset:3px}
+.brand,.intro,.nav,.actions,.itemtop,.bottom,.row,.pages,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font:600 14px var(--mono);border-top:3px solid var(--green);padding-top:12px;letter-spacing:.05em}
+.small,.id,footer{color:var(--muted);font-size:13px}.id{font:12px var(--mono);letter-spacing:.04em}
+.intro{padding:30px 0 34px;align-items:flex-end}
+h1{font:700 clamp(32px,4.5vw,65px)/1.2 "Songti SC","Noto Serif CJK SC","SimSun",serif;letter-spacing:.03em}
+h1 em{margin-left:22px;font:italic 400 .72em Georgia,serif;letter-spacing:-.05em;color:var(--orange);white-space:nowrap}
+#total{font:20px Georgia,"SimSun",serif;text-align:right;color:var(--green)}
+.nav{border-bottom:1px solid var(--rule)}.tabs{display:flex;gap:clamp(14px,2.3vw,36px);font-weight:600}
+.tabs button{padding:10px 0;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs [aria-pressed=true]{color:var(--orange);border-color:currentColor}
+.star{color:var(--green);white-space:nowrap}.star[aria-pressed=true]{color:var(--orange)}
+.filters{display:grid;grid-template-columns:1.08fr 1.55fr repeat(3,.76fr);gap:15px;padding:18px 0}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
+input,select{background:#fffefa;border:1px solid var(--rule);border-radius:3px;min-width:0;width:100%;padding:9px 10px;font-size:15px;line-height:1.45;color:var(--ink);height:44px}
+#result{color:var(--green);font-variant-numeric:tabular-nums}.actions{padding:1px 0 14px;flex-wrap:wrap;font-size:14px}
+.actions div{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}.actions label{flex-direction:row;align-items:center;gap:4px}.actions input{width:16px;height:16px;accent-color:#124c40}.actions button:disabled{opacity:.45}.filters input:disabled,.filters select:disabled{opacity:.55}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left:1px solid var(--rule);border-top:1px solid var(--rule)}
+article{display:flex;flex-direction:column;justify-content:space-between;min-width:0;background:#fffefb;padding:18px 20px 14px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+article.selected{background:#f4f4e8}
+.itemtop button:first-child{font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.itemtop .star{font-size:13px}.strip{width:100%;aspect-ratio:512/80;background-repeat:no-repeat;mix-blend-mode:multiply;display:block}
+.sample{display:block;width:100%;margin:19px 0 18px;text-align:left}
+.bottom{gap:4px;font-size:13px;color:var(--muted);align-items:baseline}.more{text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.note{color:var(--orange);font-size:13px;margin-top:5px}
+.pages{justify-content:center;gap:26px;margin:28px auto}.pages button,.outline,.solid{border:1px solid var(--green);padding:7px 15px;border-radius:3px}.solid{background:var(--green);color:white;text-decoration:none}.solid:hover{color:white;background:#183d34}
+button:disabled{opacity:.38;cursor:default}.empty{grid-column:1/-1;border:1px solid var(--rule);padding:40px;text-align:center}
+footer{border-top:1px solid var(--rule);padding-top:14px;align-items:flex-start}
+dialog{color:var(--ink);width:min(620px,96vw);background:var(--paper);padding:24px clamp(16px,4vw,36px);border:none}
+dialog::backdrop{background:#12241f88}dialog h2{font-size:26px;line-height:1.3;margin:15px 0 5px;overflow-wrap:anywhere}
+dialog .strip{margin:20px 0}dialog .row{flex-wrap:wrap;justify-content:flex-start;margin-top:16px}
+dialog p{overflow-wrap:anywhere;margin:7px 0}dialog code{font:13px var(--mono);overflow-wrap:anywhere}
+#tray{border-left:3px solid var(--orange);padding:9px 12px;background:#eeeade;margin:6px 0 18px;overflow-wrap:anywhere}
+#tray button{color:var(--orange);margin:0 14px 0 0;text-decoration:underline}#chosen{font:14px var(--mono)}
+@media(max-width:1080px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:repeat(6,1fr)}.filters label{grid-column:span 2}.filters label:nth-child(-n+2){grid-column:span 3}.intro .small{display:none}}
+@media(max-width:690px){main{padding-top:15px}.brand{font-size:11px}.intro{display:block;padding:24px 0 14px}h1 em{font-size:22px;margin-left:12px}#total{font-size:15px;text-align:left;margin-top:10px}.tabs{gap:14px}.nav{font-size:13px;flex-wrap:wrap;gap:6px}.filters{gap:8px;padding:14px 0}select,input{font-size:14px;padding:7px 6px}.filters label{font-size:12px}.grid{grid-template-columns:1fr}article{padding:15px 16px}footer{display:block}.actions{gap:8px}.sample{margin:12px 0}.itemtop button:first-child{font-size:15px}dialog{max-height:92vh}.pages{gap:12px}}
+.sourcing{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 20px;padding:14px 0 0}
+.sourcing label{flex-direction:row;align-items:center;font-weight:600;color:var(--green);gap:7px;cursor:pointer}
+.sourcing input{width:16px;height:16px;margin:0;accent-color:var(--green)}
+.sourcing p{flex:1 1 470px;line-height:1.65}
+#details .digest{word-break:break-all;display:block;font:12px/1.6 var(--mono);color:var(--muted);margin-top:8px}
+.scope-pick{display:flex;flex-wrap:wrap;gap:8px 18px;border:0;padding:0;margin:0;min-width:0}
+.scope-pick label{font-size:14px;white-space:nowrap}
+.scope-pick label:has(input:checked){text-decoration:underline;text-underline-offset:5px}
+.local{border-top:1px solid var(--rule);margin-bottom:16px;padding-top:12px;line-height:1.75;font-size:14px}
+.local summary{color:var(--green);font-weight:600}
+.local .controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 0}
+.local .controls label{flex-direction:row;align-items:center;gap:7px}
+.local .controls input[type=checkbox]{height:16px;width:16px;accent-color:var(--green)}
+.local input[type=file]{width:min(320px,100%);padding:7px 9px;font-size:13px}
+.local button{font-size:13px}
+#localSample{font-size:clamp(27px,3.2vw,50px);line-height:1.5;overflow-wrap:anywhere;border-left:2px solid var(--green);padding:4px 15px}
+#localState{overflow-wrap:anywhere}
+.sourcing p{min-width:0} .filters label{min-width:0}
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><span>Ref-to-PPTX &nbsp; / &nbsp; TYPE INDEX</span><span>离线预览</span></div>
+<div class="intro"><h1>字体样本册<em>Specimens</em></h1><div><p id="total"></p><p class="small">先看字形，选中后再取用字体文件。</p></div></div>
+<nav class="nav" aria-label="字库范围"><div class="tabs" id="tabs"><button data-lang="zh" aria-pressed="true">中文</button><button data-lang="SC">简体</button><button data-lang="TC">繁体</button><button data-lang="EN">西文</button><button data-lang="all">全部</button></div><button id="saved" class="star" aria-pressed="false">☆ 入选 0</button></nav>
+<div class="sourcing">
+<fieldset class="scope-pick" aria-label="选择字体表">
+<label><input type="radio" name="scope" id="single" checked autocomplete="off">单款下载表</label>
+<label><input type="radio" name="scope" id="self" autocomplete="off">组合包扩展表</label>
+</fieldset>
+<p class="small" id="notice" aria-live="polite"></p>
+</div>
+<div class="filters">
+<label>查找字体<input type="search" id="name" placeholder="名称或编号"></label>
+<label>检查用字覆盖<input id="chars" type="search" placeholder="输入原话或新文案，可查生僻字"></label>
+<label>字形类别<select id="cat"></select></label>
+<label>字样浓淡<select id="ink"><option value="">全部浓淡</option><option value="light">偏细</option><option value="normal">适中</option><option value="heavy">偏粗</option></select></label>
+<label>获取方式<select id="source"><option value="">全部来源</option><option value="official">官方单款</option><option value="publisher" disabled>仅看新增</option></select></label>
+</div>
+<div class="actions"><span id="result" role="status"></span><div><label><input type="checkbox" id="all">显示缺字</label><label><input type="checkbox" id="blind">隐藏字体名和来源</label><button id="shuffle">换个顺序</button><button id="reset">重置筛选</button></div></div>
+<details class="local" id="local">
+<summary>用自己的字体做对照</summary>
+<p class="small">仅在当前页面临时预览，不上传、不安装、不加入候选。请使用有权预览的文件。只有截图时，可把有权分享的局部字样交给助手参考。</p>
+<div class="controls">
+<label><input id="localOk" type="checkbox" autocomplete="off">我有权预览这个文件</label>
+<input id="localFile" type="file" accept=".ttf,.otf" aria-label="选择本地 TTF 或 OTF" disabled>
+<button class="outline" id="localClear">清除对照</button>
+</div>
+<p id="localState" class="small" role="status"></p>
+<div id="localTrial" hidden>
+<label>试写文字<input id="localText" type="text" maxlength="120" autocomplete="off" placeholder="输入想对照的字句"></label>
+<p id="localSample"></p>
+<p class="small">缺字时浏览器可能代用系统字体。试排前请另查实际用字和授权。</p>
+</div>
+</details>
+<div id="tray" hidden><button id="copy">复制入选编号</button><button id="clear">清空入选</button><span id="chosen"></span></div>
+<div id="grid" class="grid"></div>
+<div class="pages"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+<footer><span>样张由真实字库排印。输入文字在本地检查覆盖并调整展示顺序，样张内容不变。不同版本的字形与收字可能有差异，使用前请复核实际文件和许可。</span><span>入选记录保留在当前页面</span></footer>
+<dialog id="info"><div class="row" style="justify-content:space-between;margin:0"><span id="infoid" class="id"></span><button id="close" autofocus>关闭 ×</button></div><div id="details"></div></dialog>
+</main>
+<script src="assets/catalog.js"></script><script src="assets/coverage.js"></script><script src="assets/gallery.js"></script>
+</body>
+</html>

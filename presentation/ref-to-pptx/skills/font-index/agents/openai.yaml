@@ -1,0 +1,4 @@
+interface:
+  display_name: "字体索引"
+  short_description: "人文社科与文旅选字，参考模板可改，指定模板保留原样，理工科研默认统一用字"
+  default_prompt: "用 $font-index 分清哪些模板只供参考、哪些地方必须保留，再按演示用途挑选开放部分的字体，检查实际用字。"

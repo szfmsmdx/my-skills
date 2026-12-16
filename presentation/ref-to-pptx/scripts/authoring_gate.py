@@ -85,6 +85,12 @@ def check(plan, base, archive, phase, pages=()):
         approvals['page-plan'] = require_content(archive, plan, 'page-plan')['id']
     if phase == 'full' and len(ids) > 1 and (strict_reference or any(poster_review_applies(plan, slide) for slide in plan['slides'])):
         approvals['expansion'] = require_expansion(archive, plan, base=base)['id']
+    if phase == 'full' and len(ids) > 1:
+        old = (plan.get('brief') or {}).get('input_mode') == 'existing_deck'
+        reopened = {role for role, trial in (plan.get('font_trials') or {}).items() if 'screening' in trial}
+        if not old or reopened:
+            from font_trials import validate_trials
+            validate_trials(plan, screening='native', screening_base=base, only=reopened if old else None)
     requested = list(pages) or [slide['id'] for slide in plan['slides']]
     result = {'status': 'allowed', 'phase': phase, 'pages': requested, 'approvals': approvals}
     if strict_reference:

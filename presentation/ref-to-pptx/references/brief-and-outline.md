@@ -2,6 +2,8 @@
 
 Read this before creating a new presentation. The saved outline is a working design document, not a generic list of section titles and not an extra slide in the deck. Write it in the user's language. Save it before authoring the pilot or page SVGs.
 
+Record [template use and presentation purpose](font-screening.md#先判断用字范围) independently. Preserve only the constraints the user imposed. Adapt a visual reference to the new material. Use [native filling](local-template.md) for a mandatory source PPTX. STEM research presentations default to a shared type system. Humanities and social science talks, including thesis defenses, follow their subject and visual references unless the user requests a research style. Collecting research material is separate from choosing the visual style.
+
 ## Respond to the actual input
 
 | Input | Action |

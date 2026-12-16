@@ -9,6 +9,7 @@ from pilot_delivery import register as register_pilot, require as require_pilots
 from grounded_images import PHOTO_AUTHOR_KEY, PHOTO_CHECK_KEY, review_rows as photo_review_rows
 from native_data_review import native_requirements
 from plan_project import verify_poster_copy
+from font_screening import PROTOCOL as FONT_SCREENING_PROTOCOL, check_frozen_boards
 from reference_fidelity import REF_AUTHOR_KEY, REF_CHECK_KEY, compiled_rows
 from poster_checklist import CHECKLIST_KEY, rows_for_slide
 from production_policy import (DENSITY_PROTOCOL, POSTER_REVIEW_PROTOCOL, check_review_scope,
@@ -242,6 +243,19 @@ def verified_export(root):
         raise ValueError('The current PPTX native chart/table readback does not match the recorded export')
     verify_authored_content(root, build, check, pptx=pptx)
     require_current_poster_outline(root, build)
+    plan = project_plan(root)
+    current = build.get('font_screening_protocol') == FONT_SCREENING_PROTOCOL
+    reopened = {role for role, trial in (plan.get('font_trials') or {}).items() if 'screening' in trial}
+    locked = build.get('font_screening_inputs', {})
+    if current or reopened or locked:
+        from font_trials import validate_trials
+        evidence = {}
+        validate_trials(plan, screening='native', only=None if current else reopened | locked.keys(),
+                        screening_base=(root / build.get('photo_plan_base', 'project')).resolve(),
+                        screening_evidence=evidence)
+        check_frozen_boards(plan, build, evidence)
+        if evidence:
+            exported = {**exported, 'font_screening_sha256': digest(evidence)}
     return build, exported
 
 
@@ -253,8 +267,15 @@ def attach_review_history(root, build, report):
 
 
 def finalize(root):
-    build, exported = verified_export(root)
     report_path = root / 'delivery-report.json'
+    try:
+        build, exported = verified_export(root)
+    except ValueError as error:
+        if report_path.is_file():
+            previous = read(report_path)
+            if previous.get('font_screening_sha256'):
+                save(report_path, {'status': 'rejected', 'error': str(error)})
+        raise
     try:
         pilots = None if build.get('reference_fidelity_sha256') else require_pilots(root, build, verified_export)
     except ValueError as error:
@@ -276,6 +297,9 @@ def finalize(root):
     }
     from delivery_scope import check as check_scope
     result['delivery_scope'] = check_scope(root, build)
+    if 'font_screening_sha256' in exported:
+        result['font_screening_sha256'] = exported['font_screening_sha256']
+        result['checks'].append('Independent blind lettering selection and separate native similarity and new-page fit judgments')
     if density_required(project_plan(root)):
         result['checks'].append('Per-page density reviewed against HTML and PPT renders')
     if build.get('poster_review_protocol') == POSTER_REVIEW_PROTOCOL:

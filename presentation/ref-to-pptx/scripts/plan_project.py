@@ -303,6 +303,9 @@ def validate(plan, *, photo_policy=False, source_base=None):
         nonempty(decision.get('question'), 'decision.question')
         if decision.get('status') not in ('pending', 'resolved') or type(decision.get('required')) is not bool:
             raise ValueError('Decision needs status and required flag')
+    if 'font_policy' in brief:
+        from font_trials import check_font_policy
+        check_font_policy(plan)
     validate_production(plan)
     photo_review_rows(plan, strict=photo_policy, base=source_base)
     return plan
@@ -332,6 +335,27 @@ def documents(plan, profile=None):
             for ref_id, study in studies.items():
                 lines.extend(poster_study_lines(ref_id, selection['pages'][ref_id], study))
                 lines.append('')
+    if 'font_policy' in b:
+        from font_trials import resolve_font_mode
+        fonts = b['font_policy']
+        mode = resolve_font_mode(plan)
+        labels = {'research': '科研汇报', 'template': '指定模板', 'standard': '常规演示', 'creative': '按题材与参考选字'}
+        lines += ['', '## 用字范围', '']
+        if 'domain' in fonts:
+            domains = {'stem': '理工科科研', 'humanities': '人文社科', 'arts': '文旅艺术与设计', 'general': '其他演示'}
+            uses = {'none': '无模板约束', 'reference': '参考模板，可按内容调整',
+                    'partial': '局部指定，仅保留要求中的部分', 'fixed': '指定模板，保留原版式和用字'}
+            lines += [domains[fonts['domain']] + ' · ' + uses[fonts['template_use']], '']
+            for key, title in (('template_requirement', '模板约束'), ('mode_requirement', '用户指定风格')):
+                if key in fonts:
+                    lines.append(f'- {title}（{fonts[key]}） {next(r["text"] for r in plan["requirements"] if r["id"] == fonts[key])}')
+        lines += [labels[mode] + ' · ' + fonts['basis'], '']
+        if mode != 'creative' or fonts.get('open_roles'):
+            lines.append('未获准更换的文字沿用既定规范。')
+        for role, family in fonts.get('families', {}).items():
+            lines.append(f'- {role} 保留 {family}')
+        for role, req_id in fonts.get('open_roles', {}).items():
+            lines.append(f'- {role} 按需求 {req_id} 指定的范围选字')
     lines += visual_outline(profile, families)
     intake = plan.get('content_intake')
     if intake and intake.get('pages'):
@@ -537,7 +561,20 @@ def verify_build(root, final=False):
             raise ValueError('The compiled reference-fidelity proof is missing')
         require_fidelity_items(plan, relations)
     from font_trials import check_svg as check_trial_fonts, validate_trials
-    trials = validate_trials(plan, required=build.get('font_trials_required', False))
+    from font_screening import PROTOCOL as FONT_SCREENING_PROTOCOL, check_frozen_boards
+    font_receipt = build.get('verified_font_trials_sha256')
+    font_base = None
+    if font_receipt:
+        from project_state import digest
+        if digest(plan.get('font_trials')) != font_receipt:
+            font_base = (root / build['photo_plan_base']).resolve()
+    screen_current = build.get('font_screening_protocol') == FONT_SCREENING_PROTOCOL
+    font_evidence = {}
+    trials = validate_trials(plan, font_base, required=build.get('font_trials_required', False),
+                             acquired=bool(font_receipt), screening='blind' if screen_current else None,
+                             screening_base=(root / build['photo_plan_base']).resolve() if screen_current or build.get('font_screening_inputs') else None,
+                             screening_evidence=font_evidence)
+    check_frozen_boards(plan, build, font_evidence)
     edited_photos = photo_review_rows(plan) if build.get('photo_grounding_required') else {}
     if build.get('content_review_required') or edited_photos:
         from content_gate import require as require_content_review

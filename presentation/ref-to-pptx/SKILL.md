@@ -8,9 +8,15 @@ license: MIT
 
 Build each page around the actual content in a coherent visual language. A supplied reference governs the visual choices the user selected. For first-time setup or dependency errors, run `python scripts/setup.py --check` from the Skill directory and follow the [installation guide](README.md#安装). Use the Python interpreter reported by setup for subsequent Python commands.
 
+## 先分清模板用途和稿件类型
+
+先按用户原话逐份判断模板用途。说「参考这份」「借一下排版」「风格像它」时，按指定方向拆解并适配新内容，可以改版式和用字。说「必须套用」「在原件里只填内容」「学校统一版式不能改」时，在原件副本上走[原生模板填充](references/local-template.md)，保留母版、版式、字体和固定对象。只指定校标、页眉、封面或某种字体时，只锁相应部分。文件是 PPTX、名称带“模板”、出自学校或由用户挑中，都不能单独决定是否锁版。
+
+再看演示任务。本 Skill 的科研类默认指理工科科研汇报。文史哲、考古、艺术史和其他人文社科稿件，包括论文汇报、组会和答辩，默认按题材、读者与参考设计，允许在开放部分筛选字体。用户明确要求科研风格时才按科研稿处理。查过文献、有图表或需要调研都不改变分类。文科答辩可以严谨克制，无需强做海报。文旅、展览、艺术和编辑设计也可主动选字。其他常规稿件沿用既有规范。新稿在大纲里分开记录[模板用途、稿件类型和用字范围](references/font-screening.md#先判断用字范围)。明确指定的要求在所有类型中优先。
+
 ## 用户偏好：视觉效果优先
 
-- 海报、展示型 PPT 和视觉参考改编，以实际渲染效果为首要目标。可编辑性居次。只有能达到所需效果时，才用普通活字或原生形状承接关键字样和叠放。
+- 海报和展示页以实际渲染效果为首要目标。关键字样和叠放按画面需要选用活字、原生形状或独立字样图层。科研汇报与指定模板填充优先保证证据准确、投影可读，并保留用户要求的可编辑对象。
 - 定制字形、跨行笔画或纹理入字对参考效果有影响时，试做独立艺术字层。用户明确指定生图时采用图像生成，逐字对照标准字形，检查关键笔画、边缘、透明度和与实图的叠放，再看整页实渲。用户明确要求逐项可编辑的对象仍按其要求处理。
 
 ## Start here
@@ -18,9 +24,11 @@ Build each page around the actual content in a coherent visual language. A suppl
 - Use the user's requested work directory. Otherwise [create one work subfolder](references/runtime.md#默认工作目录) under the active project root or current working directory. Keep sources and versioned reviews together and resume from that folder.
 - For a **new deck or substantial visual repair**, follow the stage table below. Use the agreed brief, actual references and full delivery scope. Read the current stage and its applicable references, then hand off the saved decisions and exact local evidence.
 - For a **local edit**, reuse current SVGs, assets, notes and accepted decisions. Follow [revision and review](references/revision-and-review.md), reopen affected checks, and verify the full-deck overview.
-- To **fill a designated editable template** or continue a file changed in presentation software, use the [native template workflow](references/local-template.md). Use the [page prototype library](references/page-prototypes.md) when the brief supplies no reference or a specific missing layout needs a supplement.
+- Use the [native template workflow](references/local-template.md) to fill a required editable template or continue a revised file. For a new deck based on a flexible reference, use the design stages even if the reference is a PPTX. The [page prototype library](references/page-prototypes.md) can supply a missing layout only where redesign is allowed.
 
 ## Production stages
+
+仅在上述允许选字的范围内读[字体索引子 Skill](skills/font-index/SKILL.md)。默认使用单款下载表。仅在用户明确选择组合包扩展表后扩大范围，提供 100font 组合包入口与作者许可页，逐款核对来源、版本和本次用途。用户可提供获许的本地字体或字样作参考，不扩大范围、不上传、不据此推定使用权。授权有疑问就排除。用户拒绝全部下载时用已有获许字体，允许图形化的短标题可另绘原创透明 PNG，保留锁定和可编辑要求。在获准范围内按原字特征和文案离线广筛，看不同方向的样张、查缺字，按需取得真实字库。参考包含字体时，用原话排匿名总览交独立评审，再将入围者和落选区最强的对手放回真实页面。评审分别给「原字相似」和「新页美感与主题契合」打分，写明取舍。同类角色可沿用。指定字体和仅借配色或构图的参考按其范围处理。[选字总览与双项评审](references/font-screening.md)
 
 | Stage | Required work and handoff |
 | --- | --- |
